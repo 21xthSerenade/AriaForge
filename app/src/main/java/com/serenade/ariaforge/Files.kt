@@ -147,7 +147,7 @@ fun FilesScreen(state: AppState) {
                     textStyle = TextStyle(fontSize = 14.sp),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = BorderColor,
-                        focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF3A4358)
+                        focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF2D3547)
                     ),
                     modifier = Modifier.fillMaxWidth().height(52.dp)
                 )

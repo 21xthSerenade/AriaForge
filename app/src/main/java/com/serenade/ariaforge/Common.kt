@@ -37,7 +37,7 @@ import com.termux.R
 val BorderColor = Color(0xFF1E2330)
 val FaintText = Color(0xFF667085)
 val OkGreen = Color(0xFF34D399)
-val WarnAmber = Color(0xFFFBBF24)
+val WarnAmber = Color(0xFFF59E0B)
 val ErrRed = Color(0xFFF87171)
 
 enum class Destination(val key: String, val filled: ImageVector, val outlined: ImageVector) {
@@ -68,15 +68,15 @@ fun CompactButton(text: String, filled: Boolean = true, enabled: Boolean = true,
 fun CompactChip(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.height(30.dp).clip(RoundedCornerShape(50))
-            .background(if (selected) Color(0xFF2A3040) else Color.Transparent)
-            .border(1.dp, if (selected) Color(0xFF3A4358) else BorderColor, RoundedCornerShape(50))
+            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+            .border(1.dp, if (selected) Color(0xFF2D3547) else BorderColor, RoundedCornerShape(50))
             .clickable { onClick() }.padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text, fontSize = 12.sp, maxLines = 1,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (selected) Color(0xFFF3F5F8) else MutedText
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            color = if (selected) MaterialTheme.colorScheme.onPrimary else MutedText
         )
     }
 }
@@ -147,7 +147,7 @@ fun FloatingPillNav(state: AppState, modifier: Modifier = Modifier) {
         Box(
             Modifier.offset(x = if (reduce) target else offset).width(itemWidth).height(60.dp)
                 .padding(horizontal = 4.dp, vertical = 5.dp).clip(RoundedCornerShape(50))
-                .background(accentColor(state.accent).copy(alpha = 0.20f))
+                .background(com.serenade.ariaforge.ui.accentSoft(state.accent))
         )
         Row(Modifier.fillMaxSize()) {
             entries.forEach { entry ->

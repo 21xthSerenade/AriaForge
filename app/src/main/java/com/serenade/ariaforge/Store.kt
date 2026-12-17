@@ -167,7 +167,7 @@ fun StoreScreen(state: AppState) {
                             shape = RoundedCornerShape(50),
                             colors = OutlinedTextFieldDefaults.colors(
                                 unfocusedBorderColor = BorderColor,
-                                focusedBorderColor = Color(0xFF3A4358)
+                                focusedBorderColor = Color(0xFF2D3547)
                             ),
                             modifier = Modifier.weight(1f).height(42.dp)
                         )

@@ -133,7 +133,7 @@ fun SettingsScreen(state: AppState, onProfileSaved: () -> Unit) {
                         shape = RoundedCornerShape(12.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             unfocusedBorderColor = BorderColor,
-                            focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF3A4358)
+                            focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF2D3547)
                         ),
                         modifier = Modifier.fillMaxWidth().height(52.dp)
                     )

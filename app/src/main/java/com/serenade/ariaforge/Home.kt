@@ -106,7 +106,7 @@ fun WelcomeScreen(state: AppState, onDone: () -> Unit) {
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedBorderColor = BorderColor,
-                focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF3A4358)
+                focusedBorderColor = androidx.compose.ui.graphics.Color(0xFF2D3547)
             ),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             modifier = Modifier.fillMaxWidth().height(52.dp)
