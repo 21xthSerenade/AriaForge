@@ -17,8 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,6 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.serenade.ariaforge.ui.RoundedIcons
 import com.serenade.ariaforge.ui.CardSurface
 import com.serenade.ariaforge.ui.MutedText
 import com.termux.R
@@ -191,7 +190,7 @@ fun WizardScreen(state: AppState, onDone: () -> Unit) {
                     "Configuring apt sources...",
                     "Creating user " + state.prefs.displayName.lowercase() + "..."
                 ).take(stepIndex + 2).forEach {
-                    Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, color = MutedText)
+                    Text(it, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 11.5.sp, color = MutedText)
                 }
             }
         } else Spacer(Modifier.weight(1f))
@@ -251,7 +250,7 @@ fun HomeScreen(state: AppState) {
             }
             Box {
                 Icon(
-                    Icons.Outlined.Notifications, state.t("notifications"),
+                    RoundedIcons.Notifications, state.t("notifications"),
                     tint = MutedText,
                     modifier = Modifier.size(24.dp).clickable { notifOpen = true }
                 )
@@ -436,7 +435,7 @@ fun HomeScreen(state: AppState) {
                     }
                     Text(state.t("service_log"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     ss.log.forEach {
-                        Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = MutedText)
+                        Text(it, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 11.sp, color = MutedText)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         CompactButton(state.t(if (ss.running) "stop" else "start")) {

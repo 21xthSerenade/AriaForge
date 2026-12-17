@@ -10,17 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Storefront
-import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.serenade.ariaforge.ui.RoundedIcons
 import com.serenade.ariaforge.ui.CardSurface
 import com.serenade.ariaforge.ui.CardSurfaceHigh
 import com.serenade.ariaforge.ui.MutedText
@@ -51,11 +41,11 @@ val WarnAmber = Color(0xFFFBBF24)
 val ErrRed = Color(0xFFF87171)
 
 enum class Destination(val key: String, val filled: ImageVector, val outlined: ImageVector) {
-    Home("home", Icons.Filled.Home, Icons.Outlined.Home),
-    Store("store", Icons.Filled.Storefront, Icons.Outlined.Storefront),
-    Sessions("sessions", Icons.Filled.Terminal, Icons.Outlined.Terminal),
-    Files("files", Icons.Filled.Folder, Icons.Outlined.Folder),
-    Settings("settings", Icons.Filled.Settings, Icons.Outlined.Settings)
+    Home("home", RoundedIcons.HomeFill, RoundedIcons.Home),
+    Store("store", RoundedIcons.StorefrontFill, RoundedIcons.Storefront),
+    Sessions("sessions", RoundedIcons.TerminalFill, RoundedIcons.Terminal),
+    Files("files", RoundedIcons.FolderFill, RoundedIcons.Folder),
+    Settings("settings", RoundedIcons.SettingsFill, RoundedIcons.Settings)
 }
 
 @Composable
@@ -64,27 +54,27 @@ fun CompactButton(text: String, filled: Boolean = true, enabled: Boolean = true,
     val click = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onClick() }
     if (filled) Button(
         onClick = click, enabled = enabled, shape = RoundedCornerShape(50),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-        modifier = Modifier.height(36.dp)
-    ) { Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+        modifier = Modifier.height(30.dp)
+    ) { Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
     else OutlinedButton(
         onClick = click, enabled = enabled, shape = RoundedCornerShape(50),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-        modifier = Modifier.height(36.dp)
-    ) { Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+        modifier = Modifier.height(30.dp)
+    ) { Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
 }
 
 @Composable
 fun CompactChip(text: String, selected: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.height(32.dp).clip(RoundedCornerShape(50))
+        Modifier.height(30.dp).clip(RoundedCornerShape(50))
             .background(if (selected) Color(0xFF2A3040) else Color.Transparent)
             .border(1.dp, if (selected) Color(0xFF3A4358) else BorderColor, RoundedCornerShape(50))
-            .clickable { onClick() }.padding(horizontal = 14.dp),
+            .clickable { onClick() }.padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text, fontSize = 12.5.sp, maxLines = 1,
+            text, fontSize = 12.sp, maxLines = 1,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) Color(0xFFF3F5F8) else MutedText
         )
@@ -102,14 +92,18 @@ fun CardBox(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, conten
 }
 
 @Composable fun SectionTitle(text: String) =
-    Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    Text(
+        text.uppercase(), fontSize = 12.sp, lineHeight = 16.sp,
+        fontWeight = FontWeight.SemiBold, color = MutedText,
+        letterSpacing = 0.6.sp, modifier = Modifier.padding(horizontal = 2.dp)
+    )
 
 @Composable
 fun StatusChip(text: String, color: Color = MutedText) {
     Box(
         Modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = 0.14f))
-            .padding(horizontal = 9.dp, vertical = 3.dp)
-    ) { Text(text, fontSize = 11.sp, color = color, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+    ) { Text(text, fontSize = 10.sp, color = color, fontWeight = FontWeight.Medium, maxLines = 1) }
 }
 
 @Composable
@@ -168,7 +162,7 @@ fun FloatingPillNav(state: AppState, modifier: Modifier = Modifier) {
                     Icon(
                         if (active) entry.filled else entry.outlined, state.t(entry.key),
                         tint = if (active) accentColor(state.accent) else MutedText,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                     Text(
                         state.t(entry.key), fontSize = 10.5.sp, maxLines = 1,

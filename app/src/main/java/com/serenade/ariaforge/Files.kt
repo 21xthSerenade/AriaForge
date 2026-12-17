@@ -6,10 +6,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,6 +16,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.serenade.ariaforge.ui.RoundedIcons
 import com.serenade.ariaforge.ui.CardSurfaceHigh
 import com.serenade.ariaforge.ui.MutedText
 import java.io.File
@@ -45,7 +42,7 @@ fun FilesScreen(state: AppState) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            Icons.Outlined.Folder, folder,
+                            RoundedIcons.Folder, folder,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
@@ -66,13 +63,13 @@ fun FilesScreen(state: AppState) {
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { openFolder = null }) {
-                    Icon(Icons.Outlined.ArrowBack, state.t("back"), tint = MutedText)
+                    Icon(RoundedIcons.ArrowBack, state.t("back"), tint = MutedText)
                 }
                 SectionTitle(openFolder!!)
             }
             Text(
                 "~/AriaForge/Files/" + openFolder, color = FaintText,
-                fontFamily = FontFamily.Monospace, fontSize = 11.5.sp
+                fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 11.5.sp
             )
             folders[openFolder].orEmpty().forEach { file ->
                 CardBox {
@@ -82,7 +79,7 @@ fun FilesScreen(state: AppState) {
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                Icons.Outlined.Description, file.name,
+                                RoundedIcons.Description, file.name,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -131,7 +128,7 @@ fun FilesScreen(state: AppState) {
             title = { Text(file.name, fontSize = 15.sp) },
             text = {
                 Text(
-                    file.content, fontFamily = FontFamily.Monospace, fontSize = 12.sp,
+                    file.content, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 12.sp,
                     color = MutedText
                 )
             },

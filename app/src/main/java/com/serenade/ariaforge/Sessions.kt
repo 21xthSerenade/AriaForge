@@ -11,11 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Fullscreen
-import androidx.compose.material.icons.outlined.FullscreenExit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -34,6 +29,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.serenade.ariaforge.ui.RoundedIcons
 import com.serenade.ariaforge.ui.MutedText
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TerminalSessionClient
@@ -146,16 +142,16 @@ fun SessionsScreen(state: AppState) {
                     state.sessions.add(SessionState("Session " + (state.sessions.size + 1)))
                     state.activeSession = state.sessions.lastIndex
                     state.persistSessions()
-                }) { Icon(Icons.Outlined.Add, state.t("new_session"), tint = MutedText) }
+                }) { Icon(RoundedIcons.Add, state.t("new_session"), tint = MutedText) }
                 IconButton(onClick = {
                     renameDraft = state.sessions[active].name; renameOpen = true
                 }) { Text("✎", color = MutedText, fontSize = 17.sp) }
                 IconButton(onClick = { closeConfirm = true }) {
-                    Icon(Icons.Outlined.Close, state.t("close_session"), tint = MutedText)
+                    Icon(RoundedIcons.Close, state.t("close_session"), tint = MutedText)
                 }
                 IconButton(onClick = {
                     state.fullscreen = true; state.pillVisible = false
-                }) { Icon(Icons.Outlined.Fullscreen, state.t("fullscreen"), tint = MutedText) }
+                }) { Icon(RoundedIcons.Fullscreen, state.t("fullscreen"), tint = MutedText) }
             }
             Row(
                 Modifier.horizontalScroll(rememberScrollState()),
@@ -231,7 +227,7 @@ fun SessionsScreen(state: AppState) {
                     onClick = { state.fullscreen = false; state.pillVisible = true },
                     modifier = Modifier.align(Alignment.TopEnd)
                 ) {
-                    Icon(Icons.Outlined.FullscreenExit, state.t("exit_fullscreen"),
+                    Icon(RoundedIcons.FullscreenExit, state.t("exit_fullscreen"),
                         tint = MutedText)
                 }
             }
@@ -285,12 +281,12 @@ fun SessionsScreen(state: AppState) {
                 placeholder = {
                     Text(
                         state.prefs.displayName.lowercase() + "@ariaforge:~$",
-                        fontSize = 13.sp, color = FaintText, fontFamily = FontFamily.Monospace
+                        fontSize = 13.sp, color = FaintText, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily
                     )
                 },
                 singleLine = true,
                 textStyle = TextStyle(
-                    fontSize = 14.sp, fontFamily = FontFamily.Monospace, color = theme.fg
+                    fontSize = 14.sp, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, color = theme.fg
                 ),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(

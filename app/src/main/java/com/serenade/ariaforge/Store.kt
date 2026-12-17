@@ -11,11 +11,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.serenade.ariaforge.ui.RoundedIcons
 import com.serenade.ariaforge.ui.CardSurfaceHigh
 import com.serenade.ariaforge.ui.MutedText
 import kotlinx.coroutines.delay
@@ -58,7 +54,7 @@ fun ToolRow(
                 contentAlignment = Alignment.Center
             ) {
                 if (selecting && selected) Icon(
-                    Icons.Outlined.Check, "Selected",
+                    RoundedIcons.Check, "Selected",
                     tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)
                 ) else Text(
                     tool.name.take(2).uppercase(), fontSize = 13.sp,
@@ -68,7 +64,7 @@ fun ToolRow(
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tool.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(tool.name, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     if (installed) {
                         Spacer(Modifier.width(6.dp))
                         StatusChip(state.t("installed"), OkGreen)
@@ -164,20 +160,20 @@ fun StoreScreen(state: AppState) {
                                 Text(state.t("search_hint"), fontSize = 13.sp, color = FaintText)
                             },
                             leadingIcon = {
-                                Icon(Icons.Outlined.Search, "Search",
+                                Icon(RoundedIcons.Search, "Search",
                                     Modifier.size(20.dp), tint = MutedText)
                             },
-                            singleLine = true, textStyle = TextStyle(fontSize = 13.5.sp),
+                            singleLine = true, textStyle = TextStyle(fontSize = 14.sp),
                             shape = RoundedCornerShape(50),
                             colors = OutlinedTextFieldDefaults.colors(
                                 unfocusedBorderColor = BorderColor,
                                 focusedBorderColor = Color(0xFF3A4358)
                             ),
-                            modifier = Modifier.weight(1f).height(48.dp)
+                            modifier = Modifier.weight(1f).height(42.dp)
                         )
                         Spacer(Modifier.width(8.dp))
                         IconButton(onClick = { filterOpen = true }) {
-                            Icon(Icons.Outlined.Tune, state.t("filter"), tint = MutedText)
+                            Icon(RoundedIcons.Tune, state.t("filter"), tint = MutedText)
                         }
                     }
                     // Chip row keeps its scroll position when a right-side chip is picked.
@@ -476,7 +472,7 @@ fun ToolDetailScreen(state: AppState, tool: Tool) {
         ScreenColumn {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { state.detailTool = null }) {
-                    Icon(Icons.Outlined.ArrowBack, state.t("back"), tint = MutedText)
+                    Icon(RoundedIcons.ArrowBack, state.t("back"), tint = MutedText)
                 }
                 Text(tool.category + " · " + tool.subcategory, color = MutedText, fontSize = 12.sp)
             }
@@ -497,7 +493,7 @@ fun ToolDetailScreen(state: AppState, tool: Tool) {
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
-                    Text(tool.name, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                    Text(tool.name, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
                     Text(tool.description, color = MutedText, fontSize = 13.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         StatusChip(tool.iface)
@@ -518,7 +514,7 @@ fun ToolDetailScreen(state: AppState, tool: Tool) {
             Text(state.t("package") + ": " + tool.pkg, color = MutedText, fontSize = 12.5.sp)
             Text(
                 state.t("command") + ": " + tool.command,
-                fontFamily = FontFamily.Monospace, fontSize = 12.5.sp
+                fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 12.5.sp
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("About" to "about_tab", "Commands" to "commands_tab",
@@ -552,7 +548,7 @@ fun ToolDetailScreen(state: AppState, tool: Tool) {
                                 fontSize = 13.sp, fontWeight = FontWeight.SemiBold
                             )
                             if (open) Text(
-                                ex, fontFamily = FontFamily.Monospace, fontSize = 12.sp,
+                                ex, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 12.sp,
                                 color = MutedText
                             )
                         }
@@ -564,7 +560,7 @@ fun ToolDetailScreen(state: AppState, tool: Tool) {
                     tool.deps.forEach { dep ->
                         CardBox {
                             Text(
-                                dep, fontFamily = FontFamily.Monospace, fontSize = 12.5.sp,
+                                dep, fontFamily = com.serenade.ariaforge.ui.JetBrainsMonoFamily, fontSize = 12.5.sp,
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                             )
                         }
