@@ -1,0 +1,29 @@
+name: AriaForge Build
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build arm64 debug APK
+        env:
+          TERMUX_SPLIT_APKS_FOR_DEBUG_BUILDS: '1'
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Rename asset
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/AriaForge-v0.1.0-arm64-v8a.apk dist/AriaForge-v0.1.0.apk
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AriaForge-v0.1.0
+          path: dist/AriaForge-v0.1.0.apk

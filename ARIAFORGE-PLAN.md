@@ -75,3 +75,20 @@ Name: AriaForge, subtitle "Kali tools for Android"
   issues, except deliberate translations. Conventional commits.
 - The origami dragon icon is final and is never regenerated.
 - Upstream credit stays honest: forked from Termux, GPLv3.
+
+## Stage 2 status (2026-12-17)
+
+- Identity applied: app name AriaForge, applicationId
+  `com.serenade.ariaforge`, version 0.1.0, origami dragon icon.
+  Code namespace stays `com.termux` for now to keep upstream merges
+  manageable.
+- Bootstrap warning: upstream bootstrap binaries hardcode the
+  `/data/data/com.termux/files/usr` prefix. Changing the package
+  therefore breaks the stock bootstrap; apt cannot run until a
+  custom-prefix bootstrap is built or the Kali rootfs runs through
+  proot with its own prefix binding. The embedded terminal session
+  uses the Android system shell in this stage.
+- Compose Material 3 shell is the launcher: LilyBloom-style
+  welcome, floating pill navigation, Home, Store, Sessions with the
+  real upstream TerminalView embedded, Files, Settings. Sample
+  catalog data remains until Kali catalog sync lands.
