@@ -4,10 +4,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.unit.dp
 
 /** Material Symbols Rounded (Apache-2.0), path data copied from google/material-design-icons symbols/web. */
 private fun roundedIcon(name: String, pathData: String): ImageVector =
-    ImageVector.Builder(name = name, defaultWidth = 24f, defaultHeight = 24f, viewportWidth = 960f, viewportHeight = 960f).apply {
+    ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 960f, viewportHeight = 960f).apply {
         addGroup(translationY = 960f)
         addPath(pathData = PathParser().parsePathString(pathData).toNodes(), fill = SolidColor(Color.Black))
         clearGroup()
