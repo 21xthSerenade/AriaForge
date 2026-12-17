@@ -445,7 +445,7 @@ fun HomeScreen(state: AppState) {
                         CompactButton(state.t("restart"), filled = false) {
                             state.services[index] = ss.copy(
                                 running = true,
-                                log = ss.log + "restarted at " + java.time.LocalTime.now().withNano(0)
+                                log = ss.log + "restarted at " + java.time.LocalTime.now().withNano(0).toString()
                             )
                             state.prefs.setBool("svc_run_" + ss.service.name, true)
                             state.snack = ss.service.name + " " + state.t("restarted")
@@ -465,7 +465,7 @@ fun toggleService(state: AppState, index: Int) {
     state.services[index] = ss.copy(
         running = now,
         log = ss.log + (if (now) "started" else "stopped") + " " +
-            java.time.LocalTime.now().withNano(0)
+            java.time.LocalTime.now().withNano(0).toString()
     )
     state.prefs.setBool("svc_run_" + ss.service.name, now)
     if (!now && state.prefs.bool("notif_service", true))

@@ -706,7 +706,9 @@ object Strings {
         "terminal_settings" to "ターミナル",
         "theme_applied" to "テーマを適用しました",
         "vibration" to "ボタンの振動",
-    )\n\n    /** Flat snake case aliases used by the screens, mapped to dotted keys. */
+    )
+
+    /** Extra flat keys added for the Settings screen. */
     private val extraEn: Map<String, String> = mapOf(
         "about_body" to "Version 0.1.0. Forked from Termux, GPLv3. Universal app: every tool in the Kali catalog stays available, with compatibility shown as information only.",
         "accent" to "Accent",
