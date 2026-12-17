@@ -7,9 +7,9 @@ import androidx.compose.ui.graphics.Color
 import com.serenade.ariaforge.AccentChoice
 
 val AmoledBlack = Color(0xFF000000)
-val CardSurface = Color(0xFF10141B)
-val CardSurfaceHigh = Color(0xFF171D28)
-val MutedText = Color(0xFF9AA7B8)
+val CardSurface = Color(0xFF0B0D12)
+val CardSurfaceHigh = Color(0xFF14171F)
+val MutedText = Color(0xFF9AA3B2)
 
 fun accentColor(choice: AccentChoice): Color = when (choice) {
     AccentChoice.Blue -> Color(0xFF3B82F6)
@@ -25,12 +25,12 @@ fun AriaForgeTheme(accent: AccentChoice, content: @Composable () -> Unit) {
         primary = primary,
         onPrimary = Color.White,
         background = AmoledBlack,
-        onBackground = Color(0xFFF3F6FB),
+        onBackground = Color(0xFFF3F5F8),
         surface = CardSurface,
-        onSurface = Color(0xFFF3F6FB),
+        onSurface = Color(0xFFF3F5F8),
         surfaceVariant = CardSurfaceHigh,
         onSurfaceVariant = MutedText,
-        outline = Color(0xFF26303F)
+        outline = Color(0xFF1E2330)
     )
     MaterialTheme(colorScheme = scheme, content = content)
 }
