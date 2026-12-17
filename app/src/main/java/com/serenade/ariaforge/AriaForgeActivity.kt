@@ -564,6 +564,7 @@ fun SessionsScreen(name: String) {
             override fun logVerbose(tag: String, message: String) {}
             override fun logStackTraceWithMessage(tag: String, message: String, e: Exception) {}
             override fun logStackTrace(tag: String, e: Exception) {}
+            override fun hasLogLevelDebug(): Boolean = false
         }
         // Stage 2 embeds the real upstream TerminalView. The shell is the
         // Android system shell until the Kali rootfs wizard lands; the
@@ -628,6 +629,7 @@ fun SessionsScreen(name: String) {
                             override fun logVerbose(tag: String, message: String) {}
                             override fun logStackTraceWithMessage(tag: String, message: String, e: Exception) {}
                             override fun logStackTrace(tag: String, e: Exception) {}
+                            override fun hasLogLevelDebug(): Boolean = false
                         })
                         attachSession(session)
                         isFocusable = true
